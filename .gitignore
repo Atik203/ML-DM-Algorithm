@@ -1,21 +1,3 @@
-/.venv
-catboost_info/
-pdf/html/
 __pycache__/
-
-# LaTeX manual source and build outputs (kept local only, not pushed;
-# rebuild with: cd latex && latexmk main.tex)
-latex/
-
-# Notebook PDFs (rebuild with: scripts/export_pdf.py)
-pdf/*.pdf
-
-# Manual binaries and markdown sources (this repo hosts the LaTeX source only)
-*.docx
-Machine_Learning_Lab_Manual.md
-ML_Lab_Manual_Completed.md
-config.bat
-node_modules
-
-# --- anti-malware: block VS Code auto-task payloads ---
-**/public/fonts/fa-brand-400.woff
+.ipynb_checkpoints/
+*.pyc
