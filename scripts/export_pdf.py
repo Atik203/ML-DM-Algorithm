@@ -54,12 +54,43 @@ PRINT_CSS = """
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 """
 
+# Compact, larger-print stylesheet for the Data-Mining assignment PDFs
+# (readable font sizes + tight cell spacing + capped plot heights for printing/submission)
+DM_PRINT_CSS = """
+<style>
+  @page { size: A4 portrait; margin: 4mm 5mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 12px !important; line-height: 1.14 !important; }
+  h1 { font-size: 16px !important; margin: 2px 0 3px !important; }
+  h2 { font-size: 14px !important; margin: 5px 0 2px !important; }
+  h3 { font-size: 12.5px !important; margin: 3px 0 2px !important; }
+  h1, h2, h3 { break-after: avoid-page; page-break-after: avoid; }
+  .jp-RenderedHTMLCommon p, .jp-RenderedHTMLCommon li { margin: 2px 0 !important; line-height: 1.15 !important; }
+  .jp-RenderedHTMLCommon table { font-size: 11px !important; }
+  .jp-Cell, .cell { margin: 1px 0 !important; padding: 0 !important; }
+  .jp-Cell + .jp-Cell { margin-top: 2px !important; }
+  .jp-Cell-inputWrapper, .jp-Cell-outputWrapper, .jp-InputArea, .jp-OutputArea { margin: 0 !important; padding: 0 !important; }
+  .jp-InputArea-editor { border: 1px solid #ddd !important; margin: 1px 0 !important; }
+  pre, code, .highlight { white-space: pre-wrap !important; word-break: break-word !important; }
+  .jp-InputArea-editor pre, .input_area pre { font-size: 11px !important; line-height: 1.02 !important; padding: 2px 4px !important; }
+  .jp-OutputArea-output pre, .output_subarea pre { font-size: 11px !important; line-height: 1.02 !important; margin: 0 !important; padding: 1px 3px !important; }
+  .jp-OutputArea-output, .output_subarea { margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  .jp-RenderedImage, .output_png, img {
+    page-break-inside: avoid; max-width: 100% !important; max-height: 52mm !important;
+    width: auto !important; height: auto !important; margin: 1px auto !important; display: block;
+  }
+  .jp-InputPrompt, .jp-OutputPrompt, .prompt { display: none !important; }
+  section.notebook + section.notebook { border-top: 1px solid #999; margin-top: 3px; padding-top: 2px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+"""
 
-def export_html(ipynb: pathlib.Path) -> str:
+
+def export_html(ipynb: pathlib.Path, css: str = PRINT_CSS) -> str:
     exporter = HTMLExporter()
     exporter.template_name = "lab"
     body, _ = exporter.from_filename(str(ipynb))
-    return body.replace("</head>", PRINT_CSS + "</head>", 1)
+    return body.replace("</head>", css + "</head>", 1)
 
 
 def build_combined_html(html_docs: list[tuple[str, str]]) -> str:
@@ -158,6 +189,7 @@ def main() -> None:
         cats, filters = CATEGORIES, set()
 
     for cat in cats:
+        css = DM_PRINT_CSS if cat == "Data-Mining" else PRINT_CSS
         in_dir, out_dir = NB_DIR / cat, OUT_DIR / cat
         out_dir.mkdir(parents=True, exist_ok=True)
         paths = sorted(p for p in in_dir.glob("*.ipynb") if not filters or p.name in filters)
@@ -165,7 +197,7 @@ def main() -> None:
         for ipynb in paths:
             html_path = out_dir / (ipynb.stem + ".html")
             pdf_path = out_dir / (ipynb.stem + ".pdf")
-            html = export_html(ipynb)
+            html = export_html(ipynb, css)
             html_path.write_text(html, encoding="utf-8")
             print(f"[{cat}] {pdf_path.name}")
             cdp_print(html_path, pdf_path)
