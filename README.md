@@ -68,7 +68,7 @@ embedded plots.
 │   └── make_market_basket.py          # Reproduces DM #08 market-basket CSV
 ├── pdf/
 │   ├── Machine-Learning/              # 11 individual A4 PDFs + 00_combined_all_notebooks.pdf (43 pp)
-│   └── Data-Mining/                   # 12 individual A4 PDFs + 00_combined_all_notebooks.pdf (43 pp)
+│   └── Data-Mining/                   # 12 individual A4 PDFs + 00_combined_all_notebooks.pdf (45 pp)
 ├── .gitignore
 └── README.md                          # This file
 ```
@@ -171,6 +171,6 @@ python scripts/export_pdf.py Data-Mining            # 12 DM PDFs + DM combined P
 python scripts/export_pdf.py Machine-Learning       # 11 ML PDFs + ML combined PDF
 ```
 Each category receives individual A4 PDFs plus its own `00_combined_all_notebooks.pdf`
-(43 pages for Machine-Learning, 43 pages for Data-Mining; the Data-Mining PDFs use a compact
-print stylesheet with 12px body / 11px code & output and 52mm plot cap). Export uses `nbconvert` to HTML
+(43 pages for Machine-Learning, 45 pages for Data-Mining; the Data-Mining PDFs use a compact
+yet airy print stylesheet with 12px body / 11px code & output and 52mm plot cap). Export uses `nbconvert` to HTML
 and Chrome's DevTools Protocol (`Page.printToPDF`) with MathJax for LaTeX typesetting.
