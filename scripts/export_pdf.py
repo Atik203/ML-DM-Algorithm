@@ -55,31 +55,32 @@ PRINT_CSS = """
 """
 
 # Compact, larger-print stylesheet for the Data-Mining assignment PDFs
-# (readable font sizes + tight cell spacing + capped plot heights for printing/submission)
+# (readable 12px body / 11px code & output, airy spacing, capped plot heights for printing/submission)
 DM_PRINT_CSS = """
 <style>
-  @page { size: A4 portrait; margin: 4.5mm 5.5mm; }
+  @page { size: A4 portrait; margin: 5mm 5.5mm; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font-size: 12px !important; line-height: 1.18 !important; }
-  h1 { font-size: 16px !important; margin: 3px 0 4px !important; }
+  body { font-size: 12px !important; line-height: 1.2 !important; }
+  h1 { font-size: 16px !important; margin: 5px 0 4px !important; }
   h2 { font-size: 14px !important; margin: 6px 0 3px !important; }
   h3 { font-size: 12.5px !important; margin: 4px 0 3px !important; }
   h1, h2, h3 { break-after: avoid-page; page-break-after: avoid; }
-  .jp-RenderedHTMLCommon p, .jp-RenderedHTMLCommon li { margin: 3px 0 !important; line-height: 1.2 !important; }
+  .jp-RenderedHTMLCommon p, .jp-RenderedHTMLCommon li { margin: 3px 0 !important; line-height: 1.22 !important; }
   .jp-RenderedHTMLCommon table { font-size: 11px !important; }
   .jp-Cell, .cell { margin: 2px 0 !important; padding: 0 !important; }
-  .jp-Cell + .jp-Cell { margin-top: 3px !important; }
+  .jp-Cell + .jp-Cell { margin-top: 4px !important; }
   .jp-Cell-inputWrapper, .jp-Cell-outputWrapper, .jp-InputArea, .jp-OutputArea { margin: 0 !important; padding: 0 !important; }
-  .jp-InputArea-editor { border: 1px solid #ddd !important; margin: 2px 0 !important; }
+  .jp-InputArea-editor { border: 1px solid #ddd !important; margin: 3px 0 !important; }
   pre, code, .highlight { white-space: pre-wrap !important; word-break: break-word !important; }
-  .jp-InputArea-editor pre, .input_area pre { font-size: 11px !important; line-height: 1.05 !important; padding: 3px 5px !important; }
-  .jp-OutputArea-output pre, .output_subarea pre { font-size: 11px !important; line-height: 1.04 !important; margin: 0 !important; padding: 2px 4px !important; }
+  .jp-InputArea-editor pre, .input_area pre { font-size: 11px !important; line-height: 1.06 !important; padding: 3px 5px !important; }
+  .jp-OutputArea-output pre, .output_subarea pre { font-size: 11px !important; line-height: 1.05 !important; margin: 0 !important; padding: 2px 4px !important; }
   .jp-OutputArea-output, .output_subarea { margin: 0 !important; padding: 0 !important; overflow: visible !important; }
   .jp-RenderedImage, .output_png, img {
-    page-break-inside: avoid; max-width: 100% !important; max-height: 52mm !important;
-    width: auto !important; height: auto !important; margin: 2px auto !important; display: block;
+    page-break-inside: avoid; max-width: 100% !important; max-height: 54mm !important;
+    width: auto !important; height: auto !important; margin: 3px auto !important; display: block;
   }
   .jp-InputPrompt, .jp-OutputPrompt, .prompt { display: none !important; }
+  hr { border: none !important; border-top: 1px solid #999 !important; margin: 8px 0 6px !important; }
   section.notebook + section.notebook { border-top: 1px solid #999; margin-top: 6px; padding-top: 4px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -192,7 +193,11 @@ def main() -> None:
         css = DM_PRINT_CSS if cat == "Data-Mining" else PRINT_CSS
         in_dir, out_dir = NB_DIR / cat, OUT_DIR / cat
         out_dir.mkdir(parents=True, exist_ok=True)
-        paths = sorted(p for p in in_dir.glob("*.ipynb") if not filters or p.name in filters)
+        # A single combined notebook (00_all_12_assignments.ipynb) is the source of the
+        # combined PDF when present; it is not printed as an individual notebook.
+        combined_src = sorted(in_dir.glob("00_all_*.ipynb"))[0] if list(in_dir.glob("00_all_*.ipynb")) else None
+        paths = sorted(p for p in in_dir.glob("*.ipynb")
+                       if not p.name.startswith("00_") and (not filters or p.name in filters))
         html_docs = []
         for ipynb in paths:
             html_path = out_dir / (ipynb.stem + ".html")
@@ -203,11 +208,15 @@ def main() -> None:
             cdp_print(html_path, pdf_path)
             html_docs.append((ipynb.stem, html))
         # Combined PDF for this category (all notebooks when running with no name filter)
-        if html_docs and not filters:
+        if not filters and (combined_src or html_docs):
             combined_html = out_dir / "00_combined_all_notebooks.html"
             combined_pdf = out_dir / "00_combined_all_notebooks.pdf"
-            combined_html.write_text(build_combined_html(html_docs), encoding="utf-8")
-            print(f"[{cat}] {combined_pdf.name} (combined, {len(html_docs)} notebooks)")
+            if combined_src:
+                combined_html.write_text(export_html(combined_src, css), encoding="utf-8")
+                print(f"[{cat}] {combined_pdf.name} (from {combined_src.name})")
+            else:
+                combined_html.write_text(build_combined_html(html_docs), encoding="utf-8")
+                print(f"[{cat}] {combined_pdf.name} (combined, {len(html_docs)} notebooks)")
             cdp_print(combined_html, combined_pdf)
 
 

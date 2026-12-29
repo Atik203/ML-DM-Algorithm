@@ -49,7 +49,8 @@ embedded plots.
 │   │   ├── 09_support_vector_machine.ipynb           # SVC & SVR
 │   │   ├── 10_large_language_model.ipynb             # Tokenizer, sentiment, generation, fine-tuning
 │   │   └── 11_generalized_regression_neural_network.ipynb  # GRNN (Specht 1991)
-│   └── Data-Mining/                   # 12 executed DM assignment notebooks
+│   └── Data-Mining/                   # 12 executed DM assignment notebooks + 1 combined
+│       ├── 00_all_12_assignments.ipynb   # all 12 problems in one notebook, imports once
 │       ├── 01_error_detection_and_fixing.ipynb
 │       ├── 02_noise_outlier_detection.ipynb
 │       ├── 03_linear_regression.ipynb
@@ -68,7 +69,7 @@ embedded plots.
 │   └── make_market_basket.py          # Reproduces DM #08 market-basket CSV
 ├── pdf/
 │   ├── Machine-Learning/              # 11 individual A4 PDFs + 00_combined_all_notebooks.pdf (43 pp)
-│   └── Data-Mining/                   # 12 individual A4 PDFs + 00_combined_all_notebooks.pdf (45 pp)
+│   └── Data-Mining/                   # 12 individual A4 PDFs + 00_combined_all_notebooks.pdf (44 pp)
 ├── .gitignore
 └── README.md                          # This file
 ```
@@ -97,6 +98,11 @@ embedded plots.
 
 Based on the 12 problems in `Assignment/assignment.jpg`; core algorithms implemented from
 scratch and cross-checked against scikit-learn.
+
+> **Combined notebook:** `00_all_12_assignments.ipynb` puts all 12 problems in one notebook:
+> a single import/style cell at the top (libraries imported once), then sections
+> **Problem 1 … Problem 12** with the same cells, outputs and plots as the 12 standalone
+> notebooks. It is the source of the combined Data-Mining PDF.
 
 | # | Problem | Algorithms implemented | Primary libraries | Dataset(s) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -156,8 +162,9 @@ jupyter lab
 # OR
 jupyter notebook
 ```
-Open notebooks from `notebooks/Machine-Learning/` or `notebooks/Data-Mining/`. All 23
-notebooks are pre-executed with their outputs saved.
+Open notebooks from `notebooks/Machine-Learning/` or `notebooks/Data-Mining/`. All 24
+notebooks (11 ML + 12 DM + the combined `00_all_12_assignments.ipynb`) are pre-executed with
+their outputs saved.
 
 ### 4. Re-executing a notebook via command line
 ```powershell
@@ -166,11 +173,13 @@ jupyter nbconvert --to notebook --execute notebooks/Data-Mining/01_error_detecti
 
 ### 5. Exporting PDFs
 ```powershell
-python scripts/export_pdf.py                       # all 23 notebooks + both combined PDFs
-python scripts/export_pdf.py Data-Mining            # 12 DM PDFs + DM combined PDF
+python scripts/export_pdf.py                       # all notebooks + both combined PDFs
+python scripts/export_pdf.py Data-Mining            # 12 DM PDFs + DM combined PDF (from 00_all_12_assignments.ipynb)
 python scripts/export_pdf.py Machine-Learning       # 11 ML PDFs + ML combined PDF
 ```
-Each category receives individual A4 PDFs plus its own `00_combined_all_notebooks.pdf`
-(43 pages for Machine-Learning, 45 pages for Data-Mining; the Data-Mining PDFs use a compact
-yet airy print stylesheet with 12px body / 11px code & output and 52mm plot cap). Export uses `nbconvert` to HTML
-and Chrome's DevTools Protocol (`Page.printToPDF`) with MathJax for LaTeX typesetting.
+Each category receives individual A4 PDFs plus its own `00_combined_all_notebooks.pdf`.
+The Machine-Learning combined PDF joins the 11 notebook exports (43 pp); the Data-Mining
+combined PDF is printed directly from `00_all_12_assignments.ipynb` (44 pp, imports once)
+with a compact-yet-airy stylesheet: 12px body, 11px code & output, 54mm plot cap.
+Export uses `nbconvert` to HTML and Chrome's DevTools Protocol (`Page.printToPDF`) with
+MathJax for LaTeX typesetting.
