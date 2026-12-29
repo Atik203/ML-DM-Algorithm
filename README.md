@@ -100,10 +100,11 @@ Based on the 12 problems in `Assignment/assignment.jpg`; core algorithms impleme
 scratch and cross-checked against scikit-learn.
 
 > **Combined notebook:** `00_all_12_assignments.ipynb` puts all 12 problems in one notebook:
-> a single import/style cell at the top (libraries imported once), then sections
-> **Problem 1 … Problem 12** with the same cells, outputs and plots as the 12 standalone
-> notebooks. There is no cover/TOC page — the submission PDF starts directly with the
-> import cell and Problem 1. It is the source of the combined Data-Mining PDF.
+> a single import/style cell at the top (libraries imported once), then numbered sections
+> **1. Error Detection and Fixing** … **12. Bayes Classification** (number + title, no
+> "Problem" prefix; heading font 19px) with the same cells, outputs and plots as the 12
+> standalone notebooks. There is no cover/TOC page — the submission PDF starts directly
+> with the import cell and section 1. It is the source of the combined Data-Mining PDF.
 
 | # | Problem | Algorithms implemented | Primary libraries | Dataset(s) |
 | :---: | :--- | :--- | :--- | :--- |
