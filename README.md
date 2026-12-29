@@ -69,7 +69,7 @@ embedded plots.
 │   └── make_market_basket.py          # Reproduces DM #08 market-basket CSV
 ├── pdf/
 │   ├── Machine-Learning/              # 11 individual A4 PDFs + 00_combined_all_notebooks.pdf (43 pp)
-│   └── Data-Mining/                   # 12 individual A4 PDFs + 00_combined_all_notebooks.pdf (44 pp)
+│   └── Data-Mining/                   # 12 individual A4 PDFs + 00_combined_all_notebooks.pdf (46 pp)
 ├── .gitignore
 └── README.md                          # This file
 ```
@@ -102,7 +102,8 @@ scratch and cross-checked against scikit-learn.
 > **Combined notebook:** `00_all_12_assignments.ipynb` puts all 12 problems in one notebook:
 > a single import/style cell at the top (libraries imported once), then sections
 > **Problem 1 … Problem 12** with the same cells, outputs and plots as the 12 standalone
-> notebooks. It is the source of the combined Data-Mining PDF.
+> notebooks. There is no cover/TOC page — the submission PDF starts directly with the
+> import cell and Problem 1. It is the source of the combined Data-Mining PDF.
 
 | # | Problem | Algorithms implemented | Primary libraries | Dataset(s) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -179,7 +180,10 @@ python scripts/export_pdf.py Machine-Learning       # 11 ML PDFs + ML combined P
 ```
 Each category receives individual A4 PDFs plus its own `00_combined_all_notebooks.pdf`.
 The Machine-Learning combined PDF joins the 11 notebook exports (43 pp); the Data-Mining
-combined PDF is printed directly from `00_all_12_assignments.ipynb` (44 pp, imports once)
-with a compact-yet-airy stylesheet: 12px body, 11px code & output, 54mm plot cap.
+combined PDF is printed directly from `00_all_12_assignments.ipynb` (46 pp, imports once,
+no cover page) with a compact-yet-airy stylesheet: 12px body, 11px code & output, and a
+74mm plot cap (plots fill the page width so figure text stays legible). The decision-tree
+figure is drawn compactly at full depth: split rule on internal nodes, short class name
+(`Yes` = Disease, `No` = No disease) on leaves.
 Export uses `nbconvert` to HTML and Chrome's DevTools Protocol (`Page.printToPDF`) with
 MathJax for LaTeX typesetting.
